@@ -5,9 +5,9 @@
 set -euo pipefail
 
 # ---- signing (dorki: flip SIGNED to 1 after tools/sign-setup.sh + tools/sign-and-publish.sh) ----
-SIGNED=0
+SIGNED=1
 # Fingerprint of the key in keys/dork40.asc (tools/sign-setup.sh fills this in). Must be 40 hex chars.
-FPR=""
+FPR="FAE2481331E34E0DBE8882FD532F5710E4413E29"
 # --------------------------------------------------------------------------------------------------
 
 conf=/etc/pacman.conf
