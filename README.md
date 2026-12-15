@@ -1,25 +1,21 @@
 # dork40's Arch repo
 
-Pacman packages for my apps:
+A small pacman repository for my Linux apps, so they install and update like any other package.
+
+## What's in it
 
 - **[mural](https://github.com/dork40/mural)**: live wallpapers (shaders, videos, pictures)
 - **[lectern](https://github.com/dork40/lectern)**: audiobook player
 
-## Set up (once)
+## Install
+
+Add the repo once:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/dork40/arch-repo/main/setup.sh | bash
 ```
 
-Or add this to `/etc/pacman.conf` yourself, then run `sudo pacman -Syu`:
-
-```ini
-[dork40]
-SigLevel = Optional TrustAll
-Server = https://github.com/dork40/arch-repo/releases/download/packages
-```
-
-## Install
+Then install what you want:
 
 ```sh
 sudo pacman -S mural
@@ -28,9 +24,54 @@ sudo pacman -S lectern
 
 Updates arrive with your normal `sudo pacman -Syu`.
 
-The packages are built from the tagged source of each app, and the PKGBUILDs live in those
-repos. Package signing is being set up: once the key is published in `keys/dork40.asc`,
-`setup.sh` imports it, checks its pinned fingerprint, and switches the repo to
-`SigLevel = Required DatabaseOptional` (just run it again). Each release also carries a `SHA256SUMS`.
+### Prefer to read the script first?
 
-Maintainer: `tools/sign-setup.sh` once, then `tools/sign-and-publish.sh <pkgs...>` instead of `publish.sh`.
+[`setup.sh`](setup.sh) is short. It downloads the signing key, checks its fingerprint, adds the
+key to pacman's keyring, adds the `[dork40]` section to `/etc/pacman.conf`, and refreshes only
+this repo's database. You can also do it by hand:
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/dork40/arch-repo/main/keys/dork40.asc
+gpg --show-keys dork40.asc        # fingerprint should be FAE2481331E34E0DBE8882FD532F5710E4413E29
+sudo pacman-key --add dork40.asc
+sudo pacman-key --lsign-key FAE2481331E34E0DBE8882FD532F5710E4413E29
+```
+
+Add this to `/etc/pacman.conf`, then run `sudo pacman -Syu`:
+
+```ini
+[dork40]
+SigLevel = Required DatabaseOptional
+Server = https://github.com/dork40/arch-repo/releases/download/packages
+```
+
+## Privacy & security
+
+- **Signed packages.** Every package is signed with the key in [`keys/dork40.asc`](keys/dork40.asc)
+  (fingerprint `FAE2 4813 31E3 4E0D BE88 82FD 532F 5710 E441 3E29`), and pacman refuses
+  packages that don't match.
+- **Built from tagged source.** Each package is built from a tagged release of its app; the
+  PKGBUILDs live in those repos.
+- **Checksums.** Every release also carries a `SHA256SUMS` file.
+- The packages are served from this repo's GitHub releases; nothing else is contacted.
+
+To check a package by hand:
+
+```sh
+gpg --import dork40.asc
+gpg --verify lectern-0.8.1-1-any.pkg.tar.zst.sig lectern-0.8.1-1-any.pkg.tar.zst
+sha256sum -c SHA256SUMS --ignore-missing
+```
+
+## Requirements
+
+Arch Linux or an Arch-based distro (EndeavourOS, CachyOS, Manjaro and so on).
+
+## Removing it
+
+Delete the `[dork40]` section from `/etc/pacman.conf`. Installed apps stay until you remove
+them with `sudo pacman -R`.
+
+## For the maintainer
+
+Run `tools/sign-setup.sh` once, then `tools/sign-and-publish.sh <pkgs...>` to publish.
