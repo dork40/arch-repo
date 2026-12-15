@@ -9,13 +9,13 @@ A small pacman repository for my Linux apps, so they install and update like any
 
 ## Install
 
-Add the repo once:
+One command adds the repo (safe to run again):
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/dork40/arch-repo/main/setup.sh | bash
 ```
 
-Then install what you want:
+Like to read it first? See [below](#prefer-to-read-the-script-first). Then install what you want:
 
 ```sh
 sudo pacman -S mural
