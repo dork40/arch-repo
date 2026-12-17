@@ -28,4 +28,5 @@ done
 shopt -s nullglob
 gh release upload packages -R dork40/arch-repo --clobber dork40.db dork40.files dork40.db.tar.gz dork40.files.tar.gz \
     SHA256SUMS ./*.pkg.tar.zst ./*.sig
-echo "published: $(ls ./*.pkg.tar.zst | xargs -n1 basename | tr '\n' ' ')${SIGN_KEY:+ (signed by $SIGN_KEY)}"
+pkgs=(*.pkg.tar.zst)
+echo "published: ${pkgs[*]}${SIGN_KEY:+ (signed by $SIGN_KEY)}"

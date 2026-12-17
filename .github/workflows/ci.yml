@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"   # weekly: catch a broken release even with no commits
+  workflow_dispatch:
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck -x *.sh tools/*.sh tests/*.sh
+
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: published packages match sums, signatures and database
+        run: bash tests/check-release.sh
+
+  publish:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - uses: actions/checkout@v4
+      - name: publish.sh with throwaway packages (gh stubbed)
+        run: |
+          useradd -m builder
+          cp -r . /home/builder/repo && chown -R builder /home/builder/repo
+          su builder -c 'bash /home/builder/repo/tests/test-publish.sh'

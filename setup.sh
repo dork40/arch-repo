@@ -22,7 +22,7 @@ if ((SIGNED)); then
         | awk -F: '$1=="fpr"{print $10; exit}')
     [[ $got == "$FPR" ]] || { echo "The downloaded signing key ($got) isn't the pinned one ($FPR). Stopping." >&2; exit 1; }
     # A fresh system may not have a pacman keyring yet (lsign needs its local key).
-    sudo pacman-key --list-secret-keys 2>/dev/null | grep -q "^sec" || { sudo pacman-key --init >/dev/null; sudo pacman-key --populate >/dev/null 2>&1 || true; }
+    grep -q "^sec" <<<"$(sudo pacman-key --list-secret-keys 2>/dev/null)" || { sudo pacman-key --init >/dev/null; sudo pacman-key --populate >/dev/null 2>&1 || true; }
     sudo pacman-key --add "$tmp/dork40.asc" >/dev/null
     sudo pacman-key --lsign-key "$FPR" >/dev/null
     echo "Trusted dork40's package signing key $FPR."
