@@ -31,3 +31,11 @@ jobs:
           useradd -m builder
           cp -r . /home/builder/repo && chown -R builder /home/builder/repo
           su builder -c 'bash /home/builder/repo/tests/test-publish.sh'
+
+  setup:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - uses: actions/checkout@v4
+      - name: setup.sh in a throwaway Arch (new user, second run, broken downloads)
+        run: bash tests/test-setup.sh
