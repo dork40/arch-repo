@@ -75,3 +75,8 @@ them with `sudo pacman -R`.
 ## For the maintainer
 
 Run `tools/sign-setup.sh` once, then `tools/sign-and-publish.sh <pkgs...>` to publish.
+
+## License
+
+[MIT](LICENSE). In short: free to use, change and fork, without any warranty, and at your own risk.
+See the [disclaimer](DISCLAIMER.md).
