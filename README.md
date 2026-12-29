@@ -6,6 +6,7 @@ A small pacman repository for my Linux apps, so they install and update like any
 
 - **[mural](https://github.com/dork40/mural)**: live wallpapers (shaders, videos, pictures)
 - **[lectern](https://github.com/dork40/lectern)**: audiobook player
+- **[wire-messenger](https://github.com/dork40/wire)**: encrypted terminal chat with voice calls and screen sharing (the command is `wire`)
 
 ## Install
 
@@ -20,6 +21,7 @@ Like to read it first? See [below](#prefer-to-read-the-script-first). Then insta
 ```sh
 sudo pacman -S mural
 sudo pacman -S lectern
+sudo pacman -S wire-messenger
 ```
 
 Updates arrive with your normal `sudo pacman -Syu`.
@@ -51,7 +53,8 @@ Server = https://github.com/dork40/arch-repo/releases/download/packages
   (fingerprint `FAE2 4813 31E3 4E0D BE88 82FD 532F 5710 E441 3E29`), and pacman refuses
   packages that don't match.
 - **Built from tagged source.** Each package is built from a tagged release of its app; the
-  PKGBUILDs live in those repos.
+  PKGBUILDs live in those repos. For wire, GitHub builds the program from the tag and the
+  package holds exactly the file from its release page.
 - **Checksums.** Every release also carries a `SHA256SUMS` file.
 - The packages are served from this repo's GitHub releases; nothing else is contacted.
 
